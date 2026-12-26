@@ -7,6 +7,7 @@ import { DietForm, FormData } from "@/components/diet-form"
 import { ResultsDashboard } from "@/components/results-dashboard"
 import { CalorieTracker } from "@/components/calorie-tracker"
 import { AdminSetupGuide } from "@/components/admin-setup-guide"
+import { calculateTargets } from "@/lib/nutrition"
 
 type AppState = "landing" | "form" | "results" | "tracker"
 
@@ -40,34 +41,7 @@ export default function Home() {
   const handleBackFromTracker = () => {
     setAppState("results")
   }
-
-  // Calculate targets for tracker
-  const calculateTargets = () => {
-    if (!formData) return { calories: 2000, protein: 120 }
-    
-    const weight = parseFloat(formData.weight) || 70
-    const height = parseFloat(formData.height) || 170
-    const age = parseInt(formData.age) || 25
-    const isMale = formData.gender === "male"
-    
-    const bmr = isMale 
-      ? 10 * weight + 6.25 * height - 5 * age + 5
-      : 10 * weight + 6.25 * height - 5 * age - 161
-
-    const activityMultiplier = formData.activityLevel === "high" ? 1.725 : formData.activityLevel === "moderate" ? 1.55 : 1.2
-    let tdee = bmr * activityMultiplier
-
-    if (formData.goal === "fat-loss") tdee *= 0.8
-    else if (formData.goal === "muscle-gain") tdee *= 1.15
-
-    return {
-      calories: Math.round(tdee),
-      protein: Math.round(weight * (formData.goal === "muscle-gain" ? 2.2 : 1.6))
-    }
-  }
-
-  const targets = calculateTargets()
-
+  const targets = calculateTargets(formData)
   return (
     <>
     {showSetupGuide && (
