@@ -100,6 +100,8 @@ export default function Home() {
             onBack={handleBackFromTracker}
             targetCalories={targets.calories}
             targetProtein={targets.protein}
+            targetCarbs={targets.carbs}
+            targetFat={targets.fat}
           />
         </motion.div>
       )}

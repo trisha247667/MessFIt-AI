@@ -32,6 +32,8 @@ interface CalorieTrackerProps {
   onBack: () => void
   targetCalories?: number
   targetProtein?: number
+  targetCarbs?: number
+  targetFat?: number
 }
 
 interface FoodItem {
@@ -50,7 +52,7 @@ interface TrackedFood extends FoodItem {
   time: string
 }
 
-export function CalorieTracker({ onBack, targetCalories = 2000, targetProtein = 120 }: CalorieTrackerProps) {
+export function CalorieTracker({ onBack, targetCalories = 2000, targetProtein = 120, targetCarbs = 250, targetFat = 55 }: CalorieTrackerProps) {
   const [searchQuery, setSearchQuery] = useState("")
   const [trackedFoods, setTrackedFoods] = useState<TrackedFood[]>([])
   const [selectedMeal, setSelectedMeal] = useState<"breakfast" | "lunch" | "dinner" | "snack">("breakfast")
@@ -120,6 +122,8 @@ export function CalorieTracker({ onBack, targetCalories = 2000, targetProtein = 
 
   const calorieProgress = Math.min((totals.calories / targetCalories) * 100, 100)
   const proteinProgress = Math.min((totals.protein / targetProtein) * 100, 100)
+  const carbsProgress = Math.min((totals.carbs / targetCarbs) * 100, 100)
+  const fatProgress = Math.min((totals.fat / targetFat) * 100, 100)
   const remainingCalories = targetCalories - totals.calories
   const remainingProtein = targetProtein - totals.protein
 
@@ -199,6 +203,8 @@ export function CalorieTracker({ onBack, targetCalories = 2000, targetProtein = 
                 <span className="text-xs text-muted-foreground">Carbs</span>
               </div>
               <p className="text-lg font-bold text-foreground">{Math.round(totals.carbs)}g</p>
+              <p className="text-xs text-muted-foreground">/ {targetCarbs}g</p>
+              <Progress value={carbsProgress} className="h-1.5 mt-2" />
             </div>
             <div className="p-3 rounded-xl bg-secondary/50">
               <div className="flex items-center gap-1 mb-1">
@@ -206,6 +212,8 @@ export function CalorieTracker({ onBack, targetCalories = 2000, targetProtein = 
                 <span className="text-xs text-muted-foreground">Fat</span>
               </div>
               <p className="text-lg font-bold text-foreground">{Math.round(totals.fat)}g</p>
+              <p className="text-xs text-muted-foreground">/ {targetFat}g</p>
+              <Progress value={fatProgress} className="h-1.5 mt-2" />
             </div>
           </div>
         </motion.div>
